@@ -154,7 +154,7 @@ h2 small{border:0;border-radius:20px}
 </style>
 </head><body><div class="wrap">
 <div class="title">⭐ Primary 5 English Exam ⭐<div style="font-size:30px">Mr. Mohammed Gamal</div></div>
-<div id="home"><div class="note">Choose a model. There are 50 models, each is different. 🎉</div><div class="mgrid" id="mg"></div></div>
+<div id="home"><div class="note">Choose a model. There are 50 models, each is different. 🎉</div><div class="hint" style="font-size:20px;text-align:center;margin:10px 0 0">📩 When you finish, your name and score go to Mr. Mohammed.</div><div class="mgrid" id="mg"></div></div>
 <div id="exam" style="display:none">
 <button class="btn sm gray" id="back">⬅ All models</button>
 <div class="name"><label for="nm">My name:</label><input id="nm" placeholder="Write your name here"></div>
@@ -392,11 +392,62 @@ function build(n){
  reveal(Q6,"Write a text of about 40 words using the 3 guiding ideas.",pg[1]);
  M=n}
 $("nm").oninput=function(){$("nm2").value=this.value};$("nm2").oninput=function(){$("nm").value=this.value};
+/* ---- results go to Mr. Mohammed's Google Sheet ---- */
+var SHEET_URL='https://script.google.com/macros/s/AKfycbwDGLtpJDNspb1qIjSAOOVRs2r2oq4jtCJJCP3IO-PReCruFOqZYCYY6Fj4fWRiSm1J/exec';
+var SENDQ='p5sendqueue',SENTK='p5sent_',P5PAY=null;
+function snd_q(){try{return JSON.parse(localStorage.getItem(SENDQ)||'[]')}catch(e){return []}}
+function snd_set(a){try{localStorage.setItem(SENDQ,JSON.stringify(a))}catch(e){}}
+function snd_same(a,b){return a.name===b.name&&a.model===b.model&&a.score===b.score&&a.total===b.total}
+function snd_push(p){var a=snd_q();for(var i=0;i<a.length;i++)if(snd_same(a[i],p))return;snd_set(a.concat([p]))}
+function snd_drop(p){snd_set(snd_q().filter(function(x){return !snd_same(x,p)}))}
+/* one POST, one honest answer: 'sent' only when the sheet itself says it saved the row */
+function snd_post(p){
+ return fetch(SHEET_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
+  .then(function(r){return r.text().then(function(t){
+   if(!r.ok)return 'rejected';
+   var j=null;try{j=JSON.parse(t)}catch(e){}
+   if(j&&typeof j==='object'){if(j.ok===true)return 'sent';if(j.ok===false||j.error)return 'rejected';return 'unclear'}
+   if(/<html|<body|script function not found/i.test(t||''))return 'rejected';
+   return 'unclear';
+  })},function(){return navigator.onLine===false?'offline':'unclear'});
+}
+function snd_say(txt,color){var b=document.getElementById('sndbox');if(!b)return;b.textContent=txt;b.style.color=color||'#2a1b3d'}
+function snd_show(sent,failed){
+ var r=document.getElementById('result');if(!r)return;
+ var b=document.getElementById('sndbox');
+ if(!b){b=document.createElement('div');b.id='sndbox';b.style.cssText='margin:10px 0;padding:10px 14px;border:3px dashed #7c3aed;border-radius:16px;font-size:22px;text-align:center';r.appendChild(b)}
+ var old=document.getElementById('sndagain');if(old&&old.parentNode)old.parentNode.removeChild(old);
+ if(!sent&&failed){var btn=document.createElement('button');btn.id='sndagain';btn.className='btn sm';btn.style.marginTop='8px';btn.textContent='Send again 🔁';r.appendChild(btn);btn.onclick=function(){btn.disabled=true;snd_send(P5PAY)}}
+}
+function snd_send(p){
+ if(!p)return;
+ snd_say('Sending your result to Mr. Mohammed… ⏳','#2a1b3d');
+ try{
+  snd_post(p).then(function(v){
+   if(v==='sent'){try{localStorage.setItem(SENTK+p.model,'1')}catch(e){}snd_drop(p);snd_show(true,false);snd_say('✅ Sent to Mr. Mohammed. Thank you!','#1a9a5a')}
+   else if(v==='rejected'){snd_show(false,true);snd_say('⚠️ Not sent yet. Press Send again.','#c62828')}
+   else if(v==='offline'){snd_push(p);snd_show(false,true);snd_say('📴 No internet now. Saved — it will send later.','#e0661f')}
+   else {snd_push(p);snd_show(false,true);snd_say('⏳ Not confirmed. It will try again later.','#e0661f')}
+  },function(){snd_push(p);snd_show(false,true);snd_say('⏳ Not confirmed. It will try again later.','#e0661f')});
+ }catch(e){snd_push(p);snd_show(false,true);snd_say('⏳ Not confirmed. It will try again later.','#e0661f')}
+}
+function p5afterFinish(name,n,score,total){
+ P5PAY={name:name,model:n,score:score,total:total};
+ var already=false;try{already=localStorage.getItem(SENTK+n)==='1'}catch(e){}
+ if(already){snd_show(true,false);snd_say('✅ Your result was already sent to Mr. Mohammed.','#1a9a5a');return}
+ snd_show(false,false);snd_send(P5PAY);
+}
+function snd_flush(){
+ var a=snd_q();if(!a.length)return;
+ a.forEach(function(p){try{snd_post(p).then(function(v){if(v==='sent'){snd_drop(p);try{localStorage.setItem(SENTK+p.model,'1')}catch(e){}}},function(){})}catch(e){}});
+}
+snd_flush();
+
 $("fin").onclick=function(){var name=$("nm").value.trim();if(!name){alert("Please write your name first ✍️");$("nm").focus();window.scrollTo(0,0);return}
  var pct=Math.round(SC*100/TOT),ch=pct>=90?"Excellent! 🏆":pct>=70?"Very good! 🌟":pct>=50?"Good, keep trying! 💪":"Let us study more! 📚";
  var r=$("result");r.style.display="block";
  r.innerHTML="<div>"+esc(name)+"</div><div class=\"big\">"+SC+" / "+TOT+"</div><div>"+ch+"</div>"+(WRONG.length?'<p style="text-align:left">Mistakes ('+WRONG.length+'): '+esc(WRONG.join(" | "))+"</p>":"<p>No mistakes! 🌟</p>");
- r.scrollIntoView({behavior:"smooth"});r.innerHTML+='<button class="btn" id="vc" style="margin-top:10px">🏅 Show my certificate</button>';$("vc").onclick=function(){showCert(name,SC)};showCert(name,SC)};
+ r.scrollIntoView({behavior:"smooth"});r.innerHTML+='<button class="btn" id="vc" style="margin-top:10px">🏅 Show my certificate</button>';$("vc").onclick=function(){showCert(name,SC)};showCert(name,SC);try{p5afterFinish(name,M,SC,TOT)}catch(e){}};
 
 function fitCert(){var w=Math.min(window.innerWidth-24,1123),k=w/1123;$("cert").style.transform="scale("+k+")";var b=$("certbox");b.style.width=1123*k+"px";b.style.height=794*k+"px"}
 function showCert(name,sc){$("cname").textContent=name;$("cscore").textContent="Score: "+sc+" / "+TOT;var d=new Date();$("cdate").textContent="Date: "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();$("certov").style.display="block";fitCert();window.scrollTo(0,0)}
