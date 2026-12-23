@@ -544,9 +544,9 @@ function wbox(key,ph){
   '<textarea class="ans wans" id="w_'+key+'" placeholder="'+ph+'"></textarea>'+
   '<div class="wrow">'+
    '<button class="btn sm confirm" data-confirm="'+key+'">تأكيد الإجابة</button>'+
-   '<button class="btn sm model" data-model="'+key+'" disabled>شوف الإجابة النموذجية</button>'+
+   '<button class="btn sm model" data-model="'+key+'" disabled>شوف الإجابة</button>'+
   '</div>'+
-  '<div class="whint" id="hint_'+key+'">اكتب إجابتك الأول، وبعد ما تأكدها تقدر تشوف الإجابة النموذجية.</div>'+
+  '<div class="whint" id="hint_'+key+'">اكتب إجابتك الأول، وبعد ما تأكدها تقدر تشوف الإجابة.</div>'+
   '<div class="lockline" id="lock_'+key+'">🔒 إجابتك اتأكدت واتقفلت — مش هتقدر تغيّرها.</div>'+
   '<div class="fb" id="fb_'+key+'"></div>'+
   '<div class="mansw" id="mansw_'+key+'"></div>'+
@@ -631,7 +631,7 @@ function bindWritten(m){
   if(ta&&ta.dataset.locked!=='1'){
    ta.oninput=function(){
     var hn=$('hint_'+key);
-    if(hn&&hn.className.indexOf('bad')>-1){hn.className='whint'; hn.textContent='اكتب إجابتك الأول، وبعد ما تأكدها تقدر تشوف الإجابة النموذجية.'}
+    if(hn&&hn.className.indexOf('bad')>-1){hn.className='whint'; hn.textContent='اكتب إجابتك الأول، وبعد ما تأكدها تقدر تشوف الإجابة.'}
    };
   }
  });
