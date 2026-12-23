@@ -353,7 +353,8 @@ function render(m){
  /* gap fill */
  h+='<div class="q"><div class="qh"><span class="qn">3</span><span class="qtext">Read and complete the text:<span class="en">Complete with the words in the box.</span></span><span class="qm">٢ درجة</span></div>'+
     '<div class="gapbox">'+m.gap.words.map(function(w){return '<span class="chip en">'+esc(w)+'</span>'}).join('')+'</div>'+
-    '<div class="passage en" id="gapText"></div></div>';
+    '<div class="passage en" id="gapText"></div>'+
+    '<div id="gapfb">'+m.gap.ans.map(function(a,i){return '<div class="fb" id="fb_g'+i+'"></div>'}).join('')+'</div></div>';
 
  /* reading passage */
  h+='<div class="q"><div class="qh"><span class="qn">4</span><span class="qtext">Read the text and answer the questions:<span class="en">Read the passage, then answer.</span></span><span class="qm">٧ درجات</span></div>'+
