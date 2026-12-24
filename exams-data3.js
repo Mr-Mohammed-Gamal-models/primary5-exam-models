@@ -837,7 +837,7 @@ window.EXAMS.push.apply(window.EXAMS,[
      "Insects"
     ],
     "a": 0,
-    "why": "المواد الغذائية (nutrients) هي اللي في الأكل الصحي وبتساعد الجسم ينمو."
+    "why": "المواد اللي في الأكل الصحي وبتساعد الجسم ينمو هي nutrients؛ و minerals في الكتاب معناها المعادن اللي تحت الأرض زي الذهب والنحاس."
    },
    {
     "q": "Goods carried by a large ship are called .................... .",
