@@ -147,7 +147,7 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').trim()}
 function plain(s){return norm(s).replace(/[\s.!?]+$/,'').replace(/\s+([,.!?;:])/g,'$1')}
-function tidy(s){return norm(s).replace(/\s+([,.!?;:])/g,'$1').replace(/([.!?])(?=[^\s])/g,'$1 ')}
+function tidy(s){return String(s==null?'':s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').replace(/\s+([,.!?;:])/g,'$1').replace(/([.!?])(?=[^\s])/g,'$1 ').trim()}
 function wordsOnly(s){return norm(s).replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
 function words(s){return wordsOnly(s).split(' ').filter(function(w){return w.length>1})}
 function coverage(text,keys){ if(!keys||!keys.length)return 1; var t=norm(text); var hit=0; keys.forEach(function(k){ if(t.indexOf(norm(k))>=0)hit++; }); return hit/keys.length }
