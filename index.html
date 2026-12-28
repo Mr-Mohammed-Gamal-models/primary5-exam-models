@@ -44,6 +44,11 @@ a{color:var(--purple-d)}
 /* grid */
 .note{font-size:14px;color:var(--ink-soft);margin:14px 2px 8px;text-align:center}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.nightcard{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#dcfce7,#e8fbf1 55%,#d1fae5);border:3px solid var(--gm);border-radius:22px;padding:16px 14px;margin:2px 0 14px;box-shadow:var(--shadow)}
+.nightcard:active{transform:translateY(2px)}
+.nightcard .nc-t{font-size:23px;color:var(--gd);text-align:center;font-weight:700}
+.nightcard .nc-s{font-size:14px;color:var(--soft);text-align:center;margin-top:6px;line-height:1.6}
+.nightcard .nc-g{display:block;width:fit-content;margin:12px auto 0;background:var(--g);color:#fff;border-radius:999px;padding:8px 22px;font-size:15px;font-weight:700;box-shadow:0 4px 0 var(--gd)}
 a.mcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);text-align:center}
 a.mcard:active{transform:translateY(2px)}
 a.mcard b{display:block;font-size:18px;color:var(--purple-d);margin-bottom:4px}
@@ -181,6 +186,7 @@ textarea.wans.locked{background:#eef3f0;border-style:solid;border-color:#9aa8a2;
 </header>
 
 <div id="home">
+  <a class="nightcard" href="night.html"><div class="nc-t">🌙 مراجعة ليلة الامتحان</div><div class="nc-s">Exam-night revision &middot; كل أسئلة الكبسولة في صفحة واحدة<br>تصحيح فوري وشرح لكل سؤال</div><div class="nc-g">ابدأ المراجعة →</div></a>
   <div class="note">اختار نموذج وابدأ. التصحيح بيحصل لوحده بعد كل سؤال، وفي شرح «ليه؟» تحت كل إجابة.</div>
   <div class="mgrid" id="mg"></div>
 </div>
